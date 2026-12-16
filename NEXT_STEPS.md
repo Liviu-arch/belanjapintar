@@ -12,8 +12,9 @@ OK both ways over HTTPS, live CORS/CSP/no-X-Frame-Options headers verified.
 Netlify Drop strips dot-folders, so each site carries `well-known/` copies +
 `_redirects` rewrites for `/.well-known/`; refresh copies after rebuilds.
 Redeploy = upload a fresh zip of the site folder (tests excluded) to the
-existing Netlify site. Still open: live model-key chat check (step 1), public
-repo (step 4), video (step 5), Devpost submission (step 6).
+existing Netlify site. Public repo: <https://github.com/Liviu-arch/belanjapintar> (MIT, pushed
+2026-12-16 after a secret/personal-data sweep — clean). Still open: live
+model-key chat check (step 1), video (step 5), Devpost submission (step 6).
 
 ## 1. Live chat check (before deploying)
 
@@ -73,7 +74,7 @@ Default stays exact origins.
 
 ## 4. Public repository (OSI license)
 
-- [ ] Create the public GitHub repo and push this folder as-is. MIT license
+- [x] Create the public GitHub repo and push this folder as-is. MIT license
   is in `LICENSE`; Apache attribution for the copied runtime/skill is in
   `NOTICE`. Confirm no keys or personal data anywhere (`grep -ri "api.key"`
   style sweep before pushing).
