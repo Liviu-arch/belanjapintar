@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "grosir_sumber_rezeki",
+      "front_man": "grosir_assistant",
+      "aliases": [
+        "grosir_sumber_rezeki",
+        "grosir_assistant"
+      ],
+      "url": "grosir_sumber_rezeki"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

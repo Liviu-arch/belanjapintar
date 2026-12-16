@@ -1,0 +1,76 @@
+{
+  "brand": "Grosir Sumber Rezeki Assistant",
+  "networks": [
+    {
+      "name": "grosir_sumber_rezeki",
+      "front_man": "grosir_assistant",
+      "hocon": "./grosir_sumber_rezeki.network.json",
+      "description": "Tanya katalog grosir demo dan minta penawaran harga grosir berdasarkan jumlah.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Berapa harga grosir 5 karton minyak goreng?",
+        "Quote bulk prices for 2 sacks of rice and 3 crates of eggs.",
+        "Apa saja barang grosir yang tersedia dan tingkatan harganya?",
+        "Can I order 100 sacks and pay later?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "grosir_sumber_rezeki",
+    "front_man": "grosir_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7a4a12"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "grosir_sumber_rezeki",
+        "front_man": "grosir_assistant",
+        "aliases": [
+          "grosir_sumber_rezeki",
+          "grosir_assistant"
+        ],
+        "url": "grosir_sumber_rezeki"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_wholesale_state",
+      "quote_bulk_price"
+    ]
+  }
+}

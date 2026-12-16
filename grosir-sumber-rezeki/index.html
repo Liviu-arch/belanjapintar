@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grosir Sumber Rezeki — harga grosir (demo)</title>
+<meta name="description" content="Demo agentic wholesale site: katalog grosir dan penawaran harga berdasarkan jumlah. Data demo fiktif.">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header>
+  <h1>🏪 Grosir Sumber Rezeki</h1>
+  <p>Toko grosir demo untuk warung dan pembeli jumlah besar. Situs agen partner ini
+     menjawab pertanyaan harga grosir dari situs agen lain — misalnya BelanjaPintar —
+     lewat jaringan agen publiknya.</p>
+  <p class="demo-note"><strong>Demo:</strong> katalog dan harga fiktif. Hanya penawaran;
+     tidak ada pesanan, pembayaran, kredit, atau pengiriman nyata.</p>
+</header>
+<main>
+  <section aria-labelledby="quote-heading">
+    <h2 id="quote-heading">Minta penawaran</h2>
+    <form id="quote-form">
+      <label>Barang <select id="quote-item"></select></label>
+      <label>Jumlah <input id="quote-qty" type="number" min="1" max="1000" value="5"></label>
+      <button type="submit">Hitung harga grosir</button>
+    </form>
+    <p id="quote-result" role="status"></p>
+  </section>
+  <section aria-labelledby="catalog-heading">
+    <h2 id="catalog-heading">Katalog grosir (demo)</h2>
+    <div id="catalog" class="grid"></div>
+  </section>
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Tanya Grosir Sumber Rezeki</h2>
+    <p>Asisten dapat membaca katalog grosir dan menghitung penawaran harga berdasarkan jumlah.</p>
+    <p class="assistant-note">Pesanmu dan data halaman ini dikirim ke penyedia LLM yang kamu
+       pilih di pengaturan di bawah, memakai kunci API milikmu sendiri.</p>
+    <p id="assistant-status" role="status">Menghubungkan asisten… Jika pesan ini tetap ada, asisten gagal dimuat. Halaman ini tetap bisa dipakai langsung.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+<footer><p>Jaringan agen publik: <code>grosir_sumber_rezeki.network.json</code>. Data demo fiktif.</p></footer>
+</body>
+</html>

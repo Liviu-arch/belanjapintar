@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "grosir_sumber_rezeki"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
