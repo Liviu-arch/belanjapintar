@@ -1,0 +1,85 @@
+{
+  "brand": "BelanjaPintar Assistant",
+  "networks": [
+    {
+      "name": "belanja_pintar",
+      "front_man": "belanja_assistant",
+      "hocon": "./belanja_pintar.network.json",
+      "description": "Rencanakan belanja pasar sesuai menu, anggaran, dan kebutuhan diet; isi keranjang; tanya harga grosir ke partner; buat draf pesanan demo.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Rencanakan sayur lodeh tempe untuk 4 orang dengan anggaran Rp150.000.",
+        "Which items in the catalog are vegan and peanut-free?",
+        "Add two tempe and one pack of tofu to my basket, then suggest cheaper substitutes.",
+        "Berapa harga grosir 5 botol minyak goreng dan 2 karung beras di partner grosir?",
+        "Buat draf pesanan demo untuk diambil di pasar atas nama Sari.",
+        "Can I pay by card and track my delivery?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://grosir-sumber-rezeki.netlify.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local actions. The partner origin is the hosted Grosir Sumber Rezeki demo site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "belanja_pintar",
+    "front_man": "belanja_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14632f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "belanja_pintar",
+        "front_man": "belanja_assistant",
+        "aliases": [
+          "belanja_pintar",
+          "belanja_assistant"
+        ],
+        "url": "belanja_pintar"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_market_state",
+      "plan_meal_basket",
+      "suggest_substitutes",
+      "check_dietary",
+      "add_to_basket",
+      "set_basket_quantities",
+      "draft_order"
+    ]
+  }
+}

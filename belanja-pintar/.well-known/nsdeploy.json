@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "belanja_pintar",
+      "front_man": "belanja_assistant",
+      "aliases": [
+        "belanja_pintar",
+        "belanja_assistant"
+      ],
+      "url": "belanja_pintar"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

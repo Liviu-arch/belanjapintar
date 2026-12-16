@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "belanja_pintar"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

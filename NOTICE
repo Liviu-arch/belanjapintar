@@ -1,0 +1,20 @@
+BelanjaPintar / Grosir Sumber Rezeki
+Copyright 2026 Rio. Original code: MIT (see LICENSE).
+
+This repository includes unmodified copies of parts of
+cognizant-ai-labs/agentic-web (Apache License 2.0), taken 2026-12-15 from
+main at commit 8ed7a3da0faf3b83b3d2990047a47916a0030f33:
+
+- belanja-pintar/runtime/ and grosir-sumber-rezeki/runtime/
+  (skills/agentify-website/runtime/, copied unchanged into each site)
+- tools/agentify-website/ (the agentify-website skill: scripts, templates,
+  references and runtime), with its license at
+  tools/agentify-website/LICENSE-Apache-2.0.txt
+- test stubs under belanja-pintar/tests/ and grosir-sumber-rezeki/tests/
+  (stub_*.mjs, scripted_model.mjs) from the skill's templates/tests/
+
+The runtime itself is nsdeploy's browser runtime with edits by the
+agentic-web authors; see runtime/README.md in each site folder and
+https://github.com/cognizant-ai-labs/agentic-web.
+
+Apache License 2.0 full text: tools/agentify-website/LICENSE-Apache-2.0.txt

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BelanjaPintar — belanja pasar dibantu agen (demo)</title>
+<meta name="description" content="Demo agentic website: rencanakan belanja pasar tradisional Indonesia sesuai menu, anggaran, dan kebutuhan diet. Data demo, tanpa pembayaran nyata.">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header>
+  <h1>🧺 BelanjaPintar</h1>
+  <p>Belanja di lapak pasar tradisional, direncanakan bareng agen: sebut menu,
+     anggaran, dan kebutuhan dietmu — agen menyusun keranjang dari katalog lapak,
+     menyarankan pengganti yang lebih murah, memeriksa label alergen, lalu
+     menyiapkan draf pesanan untuk kamu konfirmasi.</p>
+  <p class="demo-note"><strong>Demo:</strong> semua lapak, harga, dan stok di halaman ini
+     fiktif. Tidak ada pesanan, pembayaran, atau pengiriman nyata.</p>
+</header>
+
+<main>
+  <section aria-labelledby="plan-heading">
+    <h2 id="plan-heading">Rencanakan menu</h2>
+    <form id="plan-form">
+      <label>Menu <select id="meal-select"></select></label>
+      <label>Untuk berapa orang <input id="plan-servings" type="number" min="1" max="50" value="4"></label>
+      <label>Anggaran (Rp, opsional) <input id="plan-budget" type="number" min="0" step="1000" placeholder="150000"></label>
+      <fieldset>
+        <legend>Hindari alergen</legend>
+        <label><input type="checkbox" name="allergen" value="egg"> telur</label>
+        <label><input type="checkbox" name="allergen" value="peanut"> kacang tanah</label>
+        <label><input type="checkbox" name="allergen" value="soy"> kedelai</label>
+        <label><input type="checkbox" name="allergen" value="shellfish"> kerang/udang</label>
+        <label><input type="checkbox" name="allergen" value="gluten"> gluten</label>
+      </fieldset>
+      <button type="submit">Hitung rencana</button>
+      <button type="button" id="apply-plan" disabled>Masukkan ke keranjang</button>
+    </form>
+    <p id="plan-result" role="status"></p>
+  </section>
+
+  <section aria-labelledby="catalog-heading">
+    <h2 id="catalog-heading">Katalog lapak (demo)</h2>
+    <div id="catalog" class="grid"></div>
+  </section>
+
+  <section aria-labelledby="basket-heading">
+    <h2 id="basket-heading">Keranjang</h2>
+    <ul id="basket-lines"></ul>
+    <p id="basket-total"></p>
+    <form id="draft-form">
+      <label>Nama <input id="draft-name" autocomplete="name" maxlength="80"></label>
+      <label>Cara ambil
+        <select id="draft-fulfillment">
+          <option value="pickup">Ambil di pasar</option>
+          <option value="delivery">Diantar (demo)</option>
+        </select>
+      </label>
+      <label>Alamat (untuk antar) <input id="draft-address" autocomplete="street-address" maxlength="300"></label>
+      <button type="submit">Buat draf pesanan (demo)</button>
+    </form>
+    <p id="draft-result" role="status"></p>
+  </section>
+
+  <section aria-labelledby="partner-heading">
+    <h2 id="partner-heading">Partner grosir</h2>
+    <p>Untuk belanja jumlah besar, asisten dapat bertanya ke situs agen partner
+       <a href="https://grosir-sumber-rezeki.netlify.app/">Grosir Sumber Rezeki (demo)</a> soal harga grosir,
+       setelah kamu menyetujui kartu persetujuan di chat. Alamat lokal demo ini
+       diganti URL https saat situs diterbitkan.</p>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Tanya BelanjaPintar</h2>
+    <p>Asisten dapat merencanakan menu sesuai anggaran, memeriksa label diet/alergen,
+       mengisi keranjang, bertanya harga grosir ke partner, dan menyiapkan draf pesanan.</p>
+    <p class="assistant-note">Pesanmu dan data halaman ini dikirim ke penyedia LLM yang kamu
+       pilih di pengaturan di bawah, memakai kunci API milikmu sendiri. Apa pun yang tidak
+       bisa dibatalkan akan meminta konfirmasimu dulu.</p>
+    <p id="assistant-status" role="status">Menghubungkan asisten… Jika pesan ini tetap ada, asisten gagal dimuat. Halaman ini tetap bisa dipakai langsung.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>BelanjaPintar adalah prototipe untuk Cognizant Open Agentic Web Challenge.
+     Jaringan agennya publik di <code>belanja_pintar.network.json</code>; situs agen lain
+     dapat memanggilnya. Data demo fiktif.</p>
+</footer>
+</body>
+</html>
